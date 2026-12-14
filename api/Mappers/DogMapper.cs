@@ -17,4 +17,14 @@ public static class DogMapper
             Description = dogModel.Description
         };
     }
+
+    public static Dog ToCreateDogDTO(this Dog dogModel)
+    {
+        return new Dog
+        {
+            Id = dogModel.Id,
+            Name = dogModel.Name,
+            Age = dogModel.Age
+        };
+    }
 }
