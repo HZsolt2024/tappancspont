@@ -1,0 +1,20 @@
+using System;
+using api.Models;
+using api.DTOs;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace api.Mappers;
+
+public static class DogMapper
+{
+    public static DogDTO ToDogDTO(this Dog dogModel)
+    {
+        return new DogDTO
+        {
+            Id = dogModel.Id,
+            Name = dogModel.Name,
+            Age = dogModel.Age,
+            Description = dogModel.Description
+        };
+    }
+}
