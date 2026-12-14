@@ -27,16 +27,22 @@ public class DogController : ControllerBase
     public IActionResult GetAll()
     {
         var dogs = _context.dogs.ToList()
-        .Select(p => p.ToDogDTO());
+        .Select(d => d.ToDogDTO());
         return Ok(dogs);
     }
 
 
+    //Get a dog by name
+    [HttpGet("{Name}")]
+    public IActionResult GetByName([FromRoute] string Name)
+    {
+        var normalizedName = Name.Trim().ToLower();
 
-
-
+        var dog = _context.dogs.Where(d => d.Name.ToLower() == normalizedName).ToList()
+        .Select(d => d.ToDogDTO());
+        return Ok(dog);
+    }
 
 }
 
 
- 
