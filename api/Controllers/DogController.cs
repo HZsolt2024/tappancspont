@@ -21,10 +21,10 @@ public class DogController : ControllerBase
         _context = context;
     }
 
-    [HttpGet("{id}")]
-    public IActionResult GetById([FromRoute] int id)
+    [HttpGet("{Id}")]
+    public IActionResult GetById([FromRoute] int Id)
     {
-        var dog = _context.dogs.Find(id);
+        var dog = _context.dogs.Find(Id);
         if (dog == null)
         {
             return NotFound();
@@ -46,7 +46,7 @@ public class DogController : ControllerBase
 
 
     //Get a dog by name
-    [HttpGet("{Name}")]
+    [HttpGet("/doggies/{Name}")]
     public IActionResult GetByName([FromRoute] string Name)
     {
         var normalizedName = Name.Trim().ToLower();
@@ -63,7 +63,7 @@ public class DogController : ControllerBase
         var dogModel = dogDTO.ToDogFromCreateDTO();
         _context.dogs.Add(dogModel);
         _context.SaveChanges();
-        return CreatedAtAction(nameof(GetById), new {id = dogModel.Id}, dogModel.ToDogDTO());
+        return CreatedAtAction(nameof(GetById), new { id = dogModel.Id }, dogModel.ToDogDTO());
     }
 }
 
