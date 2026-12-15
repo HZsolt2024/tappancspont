@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http.Headers;
 using api.Data;
 using api.DTOs;
 using api.Mappers;
@@ -18,6 +19,18 @@ public class DogController : ControllerBase
     public DogController(ApplicationDBContext context)
     {
         _context = context;
+    }
+
+    [HttpGet("{id}")]
+    public IActionResult GetById([FromRoute] int id)
+    {
+        var dog = _context.dogs.Find(id);
+        if (dog == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(dog.ToDogDTO());
     }
 
 
@@ -43,6 +56,15 @@ public class DogController : ControllerBase
         return Ok(dog);
     }
 
+    //Add a new dog
+    [HttpPost]
+    public IActionResult Create([FromBody] CreateDogRequestDTO dogDTO)
+    {
+        var dogModel = dogDTO.ToDogFromCreateDTO();
+        _context.dogs.Add(dogModel);
+        _context.SaveChanges();
+        return CreatedAtAction(nameof(GetById), new {id = dogModel.Id}, dogModel.ToDogDTO());
+    }
 }
 
 
