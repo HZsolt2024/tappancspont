@@ -14,6 +14,8 @@ public static class DogMapper
             Id = dogModel.Id,
             Name = dogModel.Name,
             Age = dogModel.Age,
+            IsNeutered = dogModel.IsNeutered,
+            Status = dogModel.Status,
             Description = dogModel.Description
         };
     }
