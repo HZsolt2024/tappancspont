@@ -20,11 +20,10 @@ public static class DogMapper
         };
     }
 
-    public static Dog ToCreateDogDTO(this Dog dogModel)
+    public static Dog ToDogFromCreateDTO(this CreateDogRequestDTO dogModel)
     {
         return new Dog
         {
-            Id = dogModel.Id,
             Name = dogModel.Name,
             Age = dogModel.Age,
             IsNeutered = dogModel.IsNeutered,
