@@ -21,7 +21,7 @@ public class DogController : ControllerBase
         _context = context;
     }
 
-    [HttpGet("{Id}")]
+    [HttpGet("{Id:int}")]
     public IActionResult GetById([FromRoute] int Id)
     {
         var dog = _context.dogs.Find(Id);
@@ -46,7 +46,7 @@ public class DogController : ControllerBase
 
 
     //Get a dog by name
-    [HttpGet("/doggies/{Name}")]
+    [HttpGet("/by-name/{Name}")]
     public IActionResult GetByName([FromRoute] string Name)
     {
         var normalizedName = Name.Trim().ToLower();
