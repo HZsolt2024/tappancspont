@@ -65,6 +65,13 @@ public class DogController : ControllerBase
         _context.SaveChanges();
         return CreatedAtAction(nameof(GetById), new { id = dogModel.Id }, dogModel.ToDogDTO());
     }
+
+    [HttpPut]
+    [Route("{Id:int}")]
+    public IActionResult Update([FromRoute] int id, [FromBody] UpdateDogRequestDto updateDto)
+    {
+        
+    }
 }
 
 
