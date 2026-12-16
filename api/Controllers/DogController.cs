@@ -67,10 +67,24 @@ public class DogController : ControllerBase
     }
 
     [HttpPut]
-    [Route("{Id:int}")]
+    [Route("{id}")]
     public IActionResult Update([FromRoute] int id, [FromBody] UpdateDogRequestDto updateDto)
     {
-        
+        var dogModel = _context.dogs.FirstOrDefault(x => x.Id == id);
+        if (dogModel == null)
+        {
+            return NotFound();
+        }
+
+        dogModel.Name = updateDto.Name;
+        dogModel.Age = updateDto.Age;
+        dogModel.Description = updateDto.Description;
+        dogModel.Status = updateDto.Status;
+        dogModel.IsNeutered = updateDto.IsNeutered;
+
+        _context.SaveChanges();
+
+        return Ok(dogModel.ToDogDTO());
     }
 }
 
