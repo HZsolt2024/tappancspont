@@ -66,8 +66,9 @@ public class DogController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = dogModel.Id }, dogModel.ToDogDTO());
     }
 
-    [HttpPut]
-    [Route("{id}")]
+
+
+    [HttpPut("{id}")]
     public IActionResult Update([FromRoute] int id, [FromBody] UpdateDogRequestDto updateDto)
     {
         var dogModel = _context.dogs.FirstOrDefault(x => x.Id == id);
