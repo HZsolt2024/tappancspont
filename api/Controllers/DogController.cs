@@ -46,7 +46,7 @@ public class DogController : ControllerBase
 
 
     //Get a dog by name
-    [HttpGet("/by-name/{Name}")]
+    [HttpGet("/name/{Name}")]
     public IActionResult GetByName([FromRoute] string Name)
     {
         var normalizedName = Name.Trim().ToLower();
